@@ -1,4 +1,3 @@
-from cgitb import text
 import customtkinter as ctk
 
 from ArduinoBackend.arduino_manager import ArduinoManager
