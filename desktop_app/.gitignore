@@ -9,4 +9,3 @@ dist/
 *.spec
 
 arduino.json
-esp_firmware/.vscode/settings.json
