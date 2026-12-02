@@ -1,99 +1,96 @@
 # LED Controller
 
-A user-friendly LED controller that allows you to control each individual LED on an LED strip, set static colors, or play animations. This controller is based on an ESP8266 or ESP32 microcontroller and connects via Wi-Fi.
+![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Arduino](https://img.shields.io/badge/Arduino-00878F?style=flat-square&logo=arduino&logoColor=white)
+![ESP8266](https://img.shields.io/badge/ESP8266-E7352C?style=flat-square&logo=espressif&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-## Features:
+Control NeoPixel LED strips over WiFi with an ESP8266 and a Python desktop app.
 
-* Control each individual LED on the strip
-* Set static colors for the entire strip
-* Play animated lights and effects
-* Flexibility in LED arrangement (customized to the number and position of LEDs)
-
-## Prerequisites:
-
-* **Arduino IDE** or **VSCode with PlatformIO Extension**
-* **Adafruit NeoPixel Library** for controlling the LEDs
-* **Wi-Fi connection** to control LEDs remotely
-
-## Setup:
-
-### 1. Install Arduino IDE or PlatformIO:
-
-* Download **[Arduino IDE](https://www.arduino.cc/en/software)**, or
-* Install **[PlatformIO](https://platformio.org/)** as an extension in **VSCode**.
-
-### 2. Open the `main.cpp` file:
-
-* Open the file in either **Arduino IDE** or **VSCode with PlatformIO**.
-
-### 3. Install the required library:
-
-* Download the **Adafruit NeoPixel Library** for Arduino IDE or PlatformIO:
-
-  * **Arduino IDE**: Go to **Sketch > Include Library > Manage Libraries**, search for "Adafruit NeoPixel" and install it.
-  * **PlatformIO**: Add the following line to your `platformio.ini` file:
-
-    ```ini
-    lib_deps = Adafruit NeoPixel
-    ```
-
-### 4. Restart your IDE:
-
-* Close and reopen Arduino IDE or VSCode to ensure the library loads correctly.
-
-### 5. Configure your Wi-Fi and LED strip settings:
-
-* Replace the placeholders in `main.cpp` with your own details:
-
-  ```cpp
-  const char* ssid = "";       // (line 16)
-  const char* password = "";   // (line 17)
-  #define LED_PIN 2            // (line 20)
-  #define NUM_LEDS 60          // (line 21)
-  ```
-
-  * Set `ssid` to your Wi-Fi network name and `password` to your Wi-Fi password.
-  * Make sure `LED_PIN` is set to the correct pin where your LED strip is connected, and `NUM_LEDS` matches the number of LEDs in your strip.
-
-### 6. Upload the code to your Arduino:
-
-* Connect your microcontroller (ESP8266 or ESP32) to your computer.
-* Upload the code by clicking **Upload** in Arduino IDE or PlatformIO.
+> [!NOTE]
+> Finished side project from 2025. Tested on a NodeMCU v2.
 
 ---
 
-## Usage:
+## About
 
-### 1. Download and Setup:
+An ESP8266 runs a small web server that drives an addressable LED strip. A desktop app finds the controller in the local network and lets you set colors, control single LEDs and start animations. I built it to combine hardware and software in one project: firmware in C++, a REST style interface and a GUI in Python.
 
-* Download the executable file `main.exe` from this repository.
-* Create a folder on your computer, for example: `C:/LED-Controller`.
-* Copy the downloaded `main.exe` into that folder.
-
-### 2. Connect the Arduino and LED strip:
-
-* Connect the microcontroller and the LED strip.
-* Ensure the LED strip is powered on.
-
-### 3. Launch the application:
-
-* Run `main.exe`.
-* Your LEDs should now be controllable via Wi-Fi.
-
-### 4. Control:
-
-* **Individual LED Control**: You can control each LED on the strip individually, creating various colors and effects.
-* **Static Colors**: Set a static color for the entire strip.
-* **Animations**: Play different light effects and animations, which can be adjusted via the Wi-Fi control program.
+*Built to learn, not to compete. Mature LED firmware like WLED already exists and is the better choice for real use. This project is not meant to replace it.*
 
 ---
 
-## Notes:
+## Features
 
-* Make sure your microcontroller is powered adequately, especially when using a large number of LEDs.
+- Automatic discovery of controllers in the local network
+- Static colors for the whole strip (RGB or hex color picker)
+- Control of every single LED
+- Animations: rainbow, pulse, chasing, strobe, raindrop, fireplace
+- Last state is saved on the ESP8266 and restored after a power cut
 
 ---
 
-## Enjoy controlling your LEDs!
+## Tech
 
- 
+C++ (Arduino, PlatformIO) · Adafruit NeoPixel · ArduinoJson · Python · CustomTkinter · requests
+
+---
+
+## Getting Started
+
+### 1. Flash the firmware
+
+1. Open `esp_firmware/` in VS Code with the PlatformIO extension (or `src/main.cpp` in the Arduino IDE with the Adafruit NeoPixel and ArduinoJson libraries)
+2. Set your settings at the top of `src/main.cpp`
+
+   ```cpp
+   const char* ssid = "";      // WiFi name
+   const char* password = "";  // WiFi password
+   #define LED_PIN 2           // data pin of the strip
+   #define NUM_LEDS 60         // number of LEDs
+   ```
+
+3. Upload it to the board (`nodemcuv2` in `platformio.ini`)
+
+### 2. Start the desktop app
+
+→ Download `main.exe` from the [Releases](../../releases) page and run it (Windows)
+
+Or from source:
+
+```bash
+cd desktop_app
+pip install customtkinter requests
+python main.py
+```
+
+> [!WARNING]
+> Long LED strips need their own power supply. Do not power many LEDs through the board.
+
+---
+
+## Project Structure
+
+```
+esp_firmware/       PlatformIO project for the ESP8266 (web server, animations)
+desktop_app/        Python GUI
+  ArduinoBackend/   network scan and HTTP calls to the controller
+  GUI/              tabs for devices, colors, single LEDs and animations
+```
+
+---
+
+## Status
+
+| Area | State | Note |
+|---|---|---|
+| Firmware with web server and animations | ✓ Done | ESP8266 |
+| Desktop app | ✓ Done | Windows build in Releases |
+| Development | ✓ Finished | No new features planned |
+
+---
+
+## License
+
+[MIT](LICENSE) © 2025 MrXMrQ
